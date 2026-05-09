@@ -1,0 +1,40 @@
+{
+  "name": "medledger",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "vite",
+    "dev:server": "node server/app.js",
+    "chain": "hardhat node",
+    "chain:deploy": "hardhat run scripts/deploy-contracts.cjs --network localhost",
+    "db:init": "node scripts/init-db.js",
+    "data:import": "node scripts/import-dataset.js",
+    "demo:reset-db": "node scripts/reset-demo.js --db-only",
+    "demo:reset": "node scripts/reset-demo.js",
+    "bootstrap": "npm run db:init && npm run data:import",
+    "build": "vite build",
+    "preview": "vite preview",
+    "contracts:compile": "hardhat compile"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.2.0",
+    "better-sqlite3": "^12.9.0",
+    "csv-parse": "^6.2.1",
+    "dotenv": "^17.4.2",
+    "ethers": "^6.16.0",
+    "fastify": "^5.8.5",
+    "vue": "^3.5.32"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "autoprefixer": "^10.5.0",
+    "concurrently": "^9.2.1",
+    "hardhat": "^2.26.3",
+    "postcss": "^8.5.14",
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.0.10"
+  }
+}

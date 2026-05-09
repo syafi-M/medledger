@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply bg-ink-100 text-ink-900 antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen bg-ink-100 font-sans text-ink-900 dark:bg-ink-950 dark:text-ink-100;
+    background-image:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 28%),
+      linear-gradient(135deg, rgba(238, 244, 247, 0.96), rgba(217, 229, 235, 0.88));
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top left, rgba(47, 140, 114, 0.12), transparent 24%),
+      linear-gradient(135deg, rgba(17, 26, 32, 0.98), rgba(34, 49, 58, 0.96));
+  }
+
+  #app {
+    @apply min-h-screen;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
